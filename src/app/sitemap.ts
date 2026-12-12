@@ -1,0 +1,2 @@
+import type {MetadataRoute} from 'next';import {siteSettings} from '@/content/site-settings';import {capabilities} from '@/content/capabilities';import {getPosts} from '@/posts';
+export default function sitemap():MetadataRoute.Sitemap{const paths=['','/about','/capabilities','/people','/work','/insights','/contact',...capabilities.map(x=>'/capabilities/'+x.slug),...getPosts().map(x=>'/insights/'+x.slug)];return paths.map(path=>({url:siteSettings.url+path,lastModified:new Date(),changeFrequency:path===''?'weekly':'monthly',priority:path===''?1:.7}))}
